@@ -1,73 +1,29 @@
-
 @extends('layouts.app')
 
+@section('title', 'Tambah Nasabah')
+
 @section('content')
-
 <div class="container-fluid">
-
     <h1 class="h3 mb-4 text-gray-800">Tambah Nasabah</h1>
-
-    <div class="card shadow mb-4">
-        <div class="card-body">
-
-            <form action="{{ route('nasabah.store') }}" method="POST">
-                @csrf
-
-                <div class="form-group mb-3">
-                    <label>NIS</label>
-                    <input type="text" name="nis"
-                        class="form-control"
-                        value="{{ old('nis') }}" required>
-                    @error('nis')
-                        <small class="text-danger">{{ $message }}</small>
-                    @enderror
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Data Nasabah Baru</h6></div>
+                <div class="card-body">
+                    @if($setoranAwal)
+                        <div class="alert alert-info">Setoran awal sebesar <strong>Rp {{ number_format($setoranAwal, 0, ',', '.') }}</strong> akan dicatat sebagai transaksi dan langsung masuk ke saldo rekening.</div>
+                    @else
+                        <div class="alert alert-warning">Pendaftaran belum dapat dilakukan karena nominal setoran awal belum ditetapkan Admin.@if(auth()->user()->isAdmin()) <a href="{{ route('admin.settings.edit') }}">Atur kebijakan sekarang</a>.@endif</div>
+                    @endif
+                    @include('nasabah._form', [
+                        'action' => route('nasabah.store'),
+                        'backUrl' => route('nasabah.index'),
+                        'editing' => false,
+                        'submitLabel' => 'Simpan Nasabah dan Buat Rekening',
+                    ])
                 </div>
-
-                <div class="form-group mb-3">
-                    <label>Nama Siswa</label>
-                    <input type="text" name="nama"
-                        class="form-control"
-                        value="{{ old('nama') }}" required>
-                    @error('nama')
-                        <small class="text-danger">{{ $message }}</small>
-                    @enderror
-                </div>
-
-                <div class="form-group mb-3">
-                    <label>Kelas</label>
-                    <input type="text" name="kelas"
-                        class="form-control"
-                        value="{{ old('kelas') }}" required>
-                    @error('kelas')
-                        <small class="text-danger">{{ $message }}</small>
-                    @enderror
-                </div>
-
-                <div class="form-group mb-3">
-                    <label>Alamat</label>
-                    <textarea name="alamat" class="form-control">{{ old('alamat') }}</textarea>
-                </div>
-
-                <div class="form-group mb-3">
-                    <label>No HP</label>
-                    <input type="text" name="no_hp"
-                        class="form-control"
-                        value="{{ old('no_hp') }}">
-                </div>
-
-                <button type="submit" class="btn btn-primary">
-                    Simpan
-                </button>
-
-                <a href="{{ route('nasabah.index') }}" class="btn btn-secondary">
-                    Kembali
-                </a>
-
-            </form>
-
+            </div>
         </div>
     </div>
-
 </div>
-
 @endsection

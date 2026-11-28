@@ -13,18 +13,20 @@ class Rekening extends Model
         'no_rekening',
         'saldo',
         'status',
+        'is_closed',
     ];
 
     protected function casts(): array
     {
         return [
             'saldo' => 'decimal:2',
+            'is_closed' => 'boolean',
         ];
     }
 
     public function nasabah(): BelongsTo
     {
-        return $this->belongsTo(Nasabah::class);
+        return $this->belongsTo(Nasabah::class)->withTrashed();
     }
 
     public function transaksis(): HasMany
