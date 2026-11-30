@@ -1,35 +1,4 @@
-@php
-    $user = Auth::user();
-    $nasabah = $user->nasabah;               // may be null
-    $rekening = $nasabah ? $nasabah->rekening : null;
-@endphp
 @extends('layouts.app')
-
-@section('content')
-<div class="container">
-    <h2>Dashboard Nasabah</h2>
-
-    <div class="card mb-4">
-        <div class="card-header">Saldo Anda</div>
-        <div class="card-body">
-            <h3>Rp {{ number_format($rekening->saldo ?? 0, 0, ',', '.') }}</h3>
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-md-6">
-            <a href="{{ route('nasabah.mutasi') }}" class="btn btn-primary btn-block">
-                Mutasi
-            </a>
-        </div>
-        <div class="col-md-6">
-            <a href="{{ route('nasabah.profil') }}" class="btn btn-secondary btn-block">
-                Profil
-            </a>
-        </div>
-    </div>
-</div>
-@endsection
 
 @section('title', 'Dashboard Nasabah · Bank Mini')
 
