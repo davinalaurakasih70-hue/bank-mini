@@ -17,6 +17,19 @@ class DashboardController extends Controller
     public function index(): View
     {
         $user = Auth::user();
+
+        // JIKA YANG LOGIN ADALAH NASABAH:
+        if ($user->isNasabah()) {
+            $nasabah = Nasabah::with('rekenings')->where('nis', $user->nis)->first();
+            $rekening = $nasabah?->rekenings()->first();
+            $transaksiTerbaru = $rekening
+                ? $rekening->transaksis()->with('user')->latest()->take(5)->get()
+                : collect();
+
+            return view('dashboard-nasabah', compact('user', 'nasabah', 'rekening', 'transaksiTerbaru'));
+        }
+
+        // ... kode lama untuk Admin & Petugas ...
         $nowJakarta = CarbonImmutable::now('Asia/Jakarta');
         $startOfDayUtc = $nowJakarta->startOfDay()->utc();
         $endOfDayUtc = $nowJakarta->endOfDay()->utc();

@@ -85,6 +85,24 @@
             @endif
         @endif
 
+        {{-- MENU KHUSUS JIKA YANG LOGIN ADALAH NASABAH --}}
+        @if($currentUser->isNasabah())
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Layanan Nasabah</div>
+            <li class="nav-item {{ request()->routeIs('portal.mutasi') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('portal.mutasi') }}">
+                    <i class="fas fa-fw fa-wallet"></i>
+                    <span>Tabungan & Mutasi</span>
+                </a>
+            </li>
+            <li class="nav-item {{ request()->routeIs('portal.profil') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('portal.profil') }}">
+                    <i class="fas fa-fw fa-user"></i>
+                    <span>Profil Saya</span>
+                </a>
+            </li>
+        @endif
+
         <li class="nav-item mt-auto">
             <form method="POST" action="{{ route('logout') }}" class="px-3 py-2">
                 @csrf
@@ -101,7 +119,7 @@
                 <span class="font-weight-bold text-primary">Sistem Informasi Bank Mini</span>
                 <div class="ml-auto text-right">
                     <span class="text-gray-800 font-weight-bold">{{ $currentUser->name }}</span>
-                    <small class="text-gray-600 d-block">{{ $currentUser->isAdmin() ? 'Admin · Guru Pembimbing' : 'Petugas Bank' }}</small>
+                    <small class="text-gray-600 d-block">{{ $currentUser->isAdmin() ? 'Admin · Guru Pembimbing' : ($currentUser->isNasabah() ? 'Nasabah' : 'Petugas Bank') }}</small>
                 </div>
             </nav>
             @if(session('success'))

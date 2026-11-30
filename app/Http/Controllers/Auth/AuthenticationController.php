@@ -46,6 +46,7 @@ class AuthenticationController extends Controller
         $user = User::query()
             ->where('email', $identifier)
             ->orWhere('username', $identifier)
+            ->orWhere('nis', $identifier)
             ->first();
 
         if ($user === null || ! $user->is_active || ! Hash::check($validated['password'], $user->password)) {

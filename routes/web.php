@@ -103,4 +103,27 @@ Route::middleware(['auth', 'password.diperbarui'])->group(function (): void {
         Route::patch('rekening/{rekening}/status', [RekeningController::class, 'updateStatus'])->name('rekening.update-status');
         Route::post('rekening/{rekening}/tutup', [RekeningController::class, 'close'])->name('rekening.close');
     });
+
+        // PORTAL KHUSUS NASABAH (Siswa / Guru)
+    Route::middleware('role:nasabah')->prefix('portal')->name('portal.')->group(function (): void {
+        Route::get('mutasi', [\App\Http\Controllers\NasabahPortalController::class, 'mutasi'])->name('mutasi');
+        Route::get('profil', [\App\Http\Controllers\NasabahPortalController::class, 'profil'])->name('profil');
+    });
+
+    // Nasabah routes
+Route::middleware(['auth', 'role:nasabah'])->prefix('portal')->group(function () {
+    Route::get('/mutasi', [App\Http\Controllers\NasabahPortalController::class, 'mutasi'])
+        ->name('nasabah.mutasi');
+
+    Route::get('/profil', [App\Http\Controllers\NasabahPortalController::class, 'profil'])
+        ->name('nasabah.profil');
+});
+
+// ------- Nasabah routes -------
+Route::middleware(['auth', 'role:nasabah'])->prefix('portal')->group(function () {
+    Route::get('/mutasi', [App\Http\Controllers\NasabahPortalController::class, 'mutasi'])
+        ->name('nasabah.mutasi');
+    Route::get('/profil', [App\Http\Controllers\NasabahPortalController::class, 'profil'])
+        ->name('nasabah.profil');
+});
 });
